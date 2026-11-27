@@ -14,14 +14,14 @@ will find review material for any topics you had trouble with.
 
 ## What you should already know
 
-From **math** you should be able to:
+In **math**, you should be able to:
 
 * compute the slope of a straight line through two points
 * understand the derivative as a limit: the secant becomes the tangent
 * differentiate power functions with the power rule
 * work with powers of ten
 
-In **Python** you should be able to:
+In **Python**, you should be able to:
 
 * write a `for` loop with `range()` and the index `k`, accessing
   `values[k + 1]`
@@ -32,7 +32,7 @@ In **Python** you should be able to:
   `np.argmax()`
 * draw several plots one above the other with `plt.subplots()`
 
-From **physics** you should know the following and be able to use it:
+In **physics**, you should be familiar with:
 
 * distance, velocity and acceleration with their units
 * When a vehicle drives straight ahead in one direction, its velocity is the
@@ -49,7 +49,7 @@ to know anything else about automated guided vehicles.
 The quiz asks ten questions on the three topics. At the end, you see how many
 questions you answered correctly for each topic. Your progress is saved in
 your browser. The next time you take the quiz, the questions you got wrong
-come first. Click the image to start the quiz, and click the cross in the
+come first. Click the image to start the quiz, and click the X in the
 upper right corner to close it.
 
 % <!-- markdownlint-disable -->

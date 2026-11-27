@@ -1,0 +1,90 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Sans}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{pifont}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+% Querschnittsfläche des Weinfasses aus Kapitel 9.3 an Boden, Bauch und Deckel
+% (z = 0, 0.45, 0.9 m; A = pi r^2 mit r = 0.252, 0.300, 0.252 m).
+% Trapezregel: zwei Strecken, Fläche darunter hellblau.
+% Keplersche Fassregel: Parabel durch die drei Punkte,
+%   p(z) = A_Bauch - (A_Bauch - A_Rand) * ((2z - 0.9)/0.9)^2.
+% Gelb: Fläche zwischen Parabel und Strecken, die die Trapezregel abschneidet.
+\pgfmathsetmacro{\Arand}{pi*0.252^2}
+\pgfmathsetmacro{\Abauch}{pi*0.300^2}
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% Ausnahme: kein axis equal und axis lines = left, weil Höhe in m und
+% Fläche in m^2 verschiedene Größen sind und beide nur positiv vorkommen.
+\begin{axis}[
+    axis lines = left,
+    xlabel = {Height $z$ in m},
+    ylabel = {Cross-sectional area $A$ in m$^2$},
+    xmin = 0, xmax = 0.98,
+    ymin = 0, ymax = 0.33,
+    xtick = {0, 0.225, 0.45, 0.675, 0.9},
+    xticklabels = {$0$, $0.225$, $0.45$, $0.675$, $0.9$},
+    ytick = {0, 0.1, 0.2, 0.3},
+    yticklabels = {$0$, $0.1$, $0.2$, $0.3$},
+    grid = both,
+    axis line style = {thick},
+    width = 11cm,
+    height = 7cm,
+    legend pos = south east,
+    legend style = {font=\small},
+    legend cell align = left,
+]
+    % Fläche unter den Strecken: Trapezregel
+    \addplot[fill=my_lightblue, draw=none, forget plot]
+        coordinates {(0,0) (0,\Arand) (0.45,\Abauch) (0.9,\Arand) (0.9,0)}
+        -- cycle;
+    % Abgeschnittener Bauch zwischen Strecken und Parabel
+    \addplot[fill=my_yellow, draw=none, domain=0:0.45, samples=100, forget plot]
+        {\Abauch - (\Abauch - \Arand)*((2*x - 0.9)/0.9)^2}
+        -- (axis cs:0.45,\Abauch) -- (axis cs:0,\Arand) -- cycle;
+    \addplot[fill=my_yellow, draw=none, domain=0.45:0.9, samples=100, forget plot]
+        {\Abauch - (\Abauch - \Arand)*((2*x - 0.9)/0.9)^2}
+        -- (axis cs:0.45,\Abauch) -- cycle;
+    % Strecken der Trapezregel
+    \addplot[draw=my_orange, ultra thick]
+        coordinates {(0,\Arand) (0.45,\Abauch) (0.9,\Arand)};
+    \addlegendentry{Trapezoidal rule: line segments}
+    % Parabel der Fassregel
+    \addplot[draw=my_darkblue, ultra thick, domain=0:0.9, samples=300]
+        {\Abauch - (\Abauch - \Arand)*((2*x - 0.9)/0.9)^2};
+    \addlegendentry{Barrel rule: parabola}
+    % Messpunkte an Boden, Bauch und Deckel
+    \addplot[only marks, mark=*, mark size=3pt, fill=my_orange,
+             draw=my_lightgray, thick, forget plot]
+        coordinates {(0,\Arand) (0.45,\Abauch) (0.9,\Arand)};
+    \node[font=\small, text=my_darkgray, anchor=north west] at (axis cs:0,\Arand)
+        [yshift=-4pt] {Bottom};
+    \node[font=\small, text=my_darkgray, anchor=south] at (axis cs:0.45,\Abauch)
+        [yshift=4pt] {Belly};
+    \node[font=\small, text=my_darkgray, anchor=north east] at (axis cs:0.9,\Arand)
+        [yshift=-4pt] {Top};
+\end{axis}
+\end{tikzpicture}
+\end{document}

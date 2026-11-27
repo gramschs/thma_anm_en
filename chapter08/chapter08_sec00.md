@@ -14,7 +14,7 @@ will find review material for any topics you had trouble with.
 
 ## What you should already know
 
-From **math** you should be able to:
+In **math**, you should be able to:
 
 * tell from the sign of the derivative whether a function is decreasing or
   increasing, and know that the derivative is zero at a minimum in the
@@ -24,7 +24,7 @@ From **math** you should be able to:
 * compute the distance between two points in the plane with the Pythagorean
   theorem
 
-In **Python** you should be able to:
+In **Python**, you should be able to:
 
 * pass a function as an argument to another function, as with `central()`
   from Chapter 7.2
@@ -36,7 +36,7 @@ In **Python** you should be able to:
 * plot measurements as points with `ax.scatter()` and a model as a line
   with `ax.plot()`
 
-From **physics** you should know the following and be able to use it:
+In **physics**, you should be able to:
 
 * solve a linear characteristic curve $U = m \cdot F + b$ for the force $F$
 * explain why a hot object cools faster the more its temperature differs from
@@ -51,7 +51,7 @@ background in logistics or measurement technology.
 The quiz asks ten questions on the three topics. At the end, you see how many
 questions you answered correctly for each topic. Your progress is saved in
 your browser. The next time you take the quiz, the questions you got wrong
-come first. Click the image to start the quiz, and click the cross in the
+come first. Click the image to start the quiz, and click the X in the
 upper right corner to close it.
 
 % <!-- markdownlint-disable -->

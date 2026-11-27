@@ -205,7 +205,7 @@ Write down your guess in a Markdown cell before you run the code.
 
 \clearpage
 \begin{aufgabe}{Exercise 8.5 (✩✩)}{approx.\ 10 min}
-A truck drives $400\,\text{km}$ on the autobahn. The faster it drives, the shorter the trip and the lower the driver's wages. Fuel consumption, however, increases with speed. At a speed of $v$ in km/h, the truck uses $20 + 0.0015 \cdot v^2$ liters per $100\,\text{km}$. The driver costs €30 per hour, and a liter of diesel costs €1.70. So the trip costs
+A truck drives $400\,\text{km}$ on the highway. The faster it drives, the shorter the trip and the lower the driver's wages. Fuel consumption, however, increases with speed. At a speed of $v$ in km/h, the truck uses $20 + 0.0015 \cdot v^2$ liters per $100\,\text{km}$. The driver costs €30 per hour, and a liter of diesel costs €1.70. So the trip costs
 
 \[
 C(v) = \frac{400}{v} \cdot 30 + \frac{400}{100} \cdot (20 + 0.0015 \cdot v^2) \cdot 1.70.
@@ -214,7 +214,7 @@ C(v) = \frac{400}{v} \cdot 30 + \frac{400}{100} \cdot (20 + 0.0015 \cdot v^2) \c
 \begin{enumerate}
   \item Write a function \py|trip_cost(v)| and plot the cost for speeds from $50$ to $100\,\text{km/h}$.
   \item Determine the cheapest speed with \py|gradient_descent()|. Start at $60\,\text{km/h}$ with a learning rate of $10$, a tolerance of $10^{-3}$ and at most 500 iterations. What happens with a learning rate of $50$?
-  \item In Germany, trucks over $7.5\,\text{t}$ may drive at most $80\,\text{km/h}$ on the autobahn. How much more does a trip at $80\,\text{km/h}$ cost than one at the cheapest speed?
+  \item In Germany, trucks over $7.5\,\text{t}$ may drive at most $80\,\text{km/h}$ on the highway. How much more does a trip at $80\,\text{km/h}$ cost than one at the cheapest speed?
 \end{enumerate}
 
 \end{aufgabe}

@@ -1,0 +1,104 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Libertinus Sans}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{pifont}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+% Querschnittsfläche des Weinfasses aus Kapitel 9.3 an neun Höhen
+% z = 0, 0.1125, ..., 0.9 m mit r = 0.252, 0.273, 0.288, 0.297, 0.300 m
+% (symmetrisch). Die Simpson-Regel legt durch je drei Punkte eine Parabel,
+% also eine Parabel pro Doppelintervall. Die Flächen unter den Parabeln sind
+% abwechselnd hellblau und gelb, darüber stehen die Gewichte 1, 4, 2, ..., 1.
+% Die Parabeln sind in Lagrange-Form mit den Werten aus Python eingetragen.
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% Ausnahme: kein axis equal und axis lines = left, weil Höhe in m und
+% Fläche in m^2 verschiedene Größen sind und beide nur positiv vorkommen.
+\begin{axis}[
+    axis lines = left,
+    xlabel = {Height $z$ in m},
+    ylabel = {Cross-sectional area $A$ in m$^2$},
+    xmin = 0, xmax = 0.98,
+    ymin = 0, ymax = 0.36,
+    xtick = {0, 0.225, 0.45, 0.675, 0.9},
+    xticklabels = {$0$, $0.225$, $0.45$, $0.675$, $0.9$},
+    ytick = {0, 0.1, 0.2, 0.3},
+    yticklabels = {$0$, $0.1$, $0.2$, $0.3$},
+    grid = major,
+    axis line style = {thick},
+    width = 12cm,
+    height = 7.5cm,
+    clip = false,
+]
+    % Doppelintervall 1: z = 0.0000 bis 0.2250 m
+    \addplot[fill=my_lightblue, draw=none, domain=0.0000:0.2250, samples=60]
+        {0.199504*(x-0.1125)*(x-0.2250)/0.02531250 - 0.234140*(x-0.0000)*(x-0.2250)/0.01265625 + 0.260576*(x-0.0000)*(x-0.1125)/0.02531250} \closedcycle;
+    \addplot[draw=my_darkblue, ultra thick, domain=0.0000:0.2250, samples=60]
+        {0.199504*(x-0.1125)*(x-0.2250)/0.02531250 - 0.234140*(x-0.0000)*(x-0.2250)/0.01265625 + 0.260576*(x-0.0000)*(x-0.1125)/0.02531250};
+    \node[font=\footnotesize, text=my_darkgray, align=center]
+        at (axis cs:0.1125,0.09) {Double\\interval 1};
+    % Doppelintervall 2: z = 0.2250 bis 0.4500 m
+    \addplot[fill=my_yellow, draw=none, domain=0.2250:0.4500, samples=60]
+        {0.260576*(x-0.3375)*(x-0.4500)/0.02531250 - 0.277117*(x-0.2250)*(x-0.4500)/0.01265625 + 0.282743*(x-0.2250)*(x-0.3375)/0.02531250} \closedcycle;
+    \addplot[draw=my_darkblue, ultra thick, domain=0.2250:0.4500, samples=60]
+        {0.260576*(x-0.3375)*(x-0.4500)/0.02531250 - 0.277117*(x-0.2250)*(x-0.4500)/0.01265625 + 0.282743*(x-0.2250)*(x-0.3375)/0.02531250};
+    \node[font=\footnotesize, text=my_darkgray, align=center]
+        at (axis cs:0.3375,0.09) {Double\\interval 2};
+    % Doppelintervall 3: z = 0.4500 bis 0.6750 m
+    \addplot[fill=my_lightblue, draw=none, domain=0.4500:0.6750, samples=60]
+        {0.282743*(x-0.5625)*(x-0.6750)/0.02531250 - 0.277117*(x-0.4500)*(x-0.6750)/0.01265625 + 0.260576*(x-0.4500)*(x-0.5625)/0.02531250} \closedcycle;
+    \addplot[draw=my_darkblue, ultra thick, domain=0.4500:0.6750, samples=60]
+        {0.282743*(x-0.5625)*(x-0.6750)/0.02531250 - 0.277117*(x-0.4500)*(x-0.6750)/0.01265625 + 0.260576*(x-0.4500)*(x-0.5625)/0.02531250};
+    \node[font=\footnotesize, text=my_darkgray, align=center]
+        at (axis cs:0.5625,0.09) {Double\\interval 3};
+    % Doppelintervall 4: z = 0.6750 bis 0.9000 m
+    \addplot[fill=my_yellow, draw=none, domain=0.6750:0.9000, samples=60]
+        {0.260576*(x-0.7875)*(x-0.9000)/0.02531250 - 0.234140*(x-0.6750)*(x-0.9000)/0.01265625 + 0.199504*(x-0.6750)*(x-0.7875)/0.02531250} \closedcycle;
+    \addplot[draw=my_darkblue, ultra thick, domain=0.6750:0.9000, samples=60]
+        {0.260576*(x-0.7875)*(x-0.9000)/0.02531250 - 0.234140*(x-0.6750)*(x-0.9000)/0.01265625 + 0.199504*(x-0.6750)*(x-0.7875)/0.02531250};
+    \node[font=\footnotesize, text=my_darkgray, align=center]
+        at (axis cs:0.7875,0.09) {Double\\interval 4};
+    % Grenzen der Doppelintervalle
+    \pgfplotsinvokeforeach{0.225, 0.45, 0.675}{
+        \draw[draw=my_darkgray, thin, dashed] (axis cs:#1,0) -- (axis cs:#1,0.315);
+    }
+    % Messpunkte
+    \addplot[only marks, mark=*, mark size=3pt, fill=my_orange,
+             draw=my_lightgray, thick]
+        coordinates {(0.0000,0.199504) (0.1125,0.234140) (0.2250,0.260576) (0.3375,0.277117) (0.4500,0.282743) (0.5625,0.277117) (0.6750,0.260576) (0.7875,0.234140) (0.9000,0.199504)};
+    % Gewichte der Simpson-Regel über den Punkten
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.0000,0.335) {1};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.1125,0.335) {4};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.2250,0.335) {2};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.3375,0.335) {4};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.4500,0.335) {2};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.5625,0.335) {4};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.6750,0.335) {2};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.7875,0.335) {4};
+    \node[font=\small\bfseries, text=my_darkblue, fill=my_lightgray, inner sep=2pt] at (axis cs:0.9000,0.335) {1};
+    \node[font=\small, text=my_darkgray, anchor=west] at (axis cs:0.92,0.335) {Weight};
+\end{axis}
+\end{tikzpicture}
+\end{document}

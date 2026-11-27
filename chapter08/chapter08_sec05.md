@@ -372,7 +372,7 @@ Output:
 
 ````{admonition} Exercise 8.5 (✩✩)
 :class: tip
-A truck drives $400\,\text{km}$ on the autobahn. The faster it drives, the
+A truck drives $400\,\text{km}$ on the highway. The faster it drives, the
 shorter the trip and the lower the driver's wages. Fuel consumption, however,
 increases with speed. At a speed of $v$ in km/h, the truck uses
 $20 + 0.0015 \cdot v^2$ liters per $100\,\text{km}$. The driver costs €30 per
@@ -386,7 +386,7 @@ $$C(v) = \frac{400}{v} \cdot 30 + \frac{400}{100} \cdot (20 + 0.0015 \cdot v^2) 
    $60\,\text{km/h}$ with a learning rate of $10$, a tolerance of $10^{-3}$
    and at most 500 iterations. What happens with a learning rate of $50$?
 3. In Germany, trucks over $7.5\,\text{t}$ may drive at most
-   $80\,\text{km/h}$ on the autobahn. How much more does a trip at
+   $80\,\text{km/h}$ on the highway. How much more does a trip at
    $80\,\text{km/h}$ cost than one at the cheapest speed?
 ````
 

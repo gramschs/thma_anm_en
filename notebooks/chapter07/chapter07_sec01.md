@@ -99,8 +99,7 @@ As $\Delta t$ approaches zero, the secant becomes the **tangent** and the
 difference quotient becomes the **derivative** $s'(t)$, i.e. the
 instantaneous velocity $v(t)$. Measured values, however, are only available
 at intervals of $\Delta t$. That is why the difference quotient remains an
-approximation. You can review the basics in the
-[Preparation](chapter07_sec00.md).
+approximation.
 
 ## Which point in time does the value belong to?
 

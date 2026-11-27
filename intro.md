@@ -10,9 +10,10 @@ site:
 
 TH Mannheim
 
-<!-- markdownlint-disable MD001 -->
+% <!-- markdownlint-disable -->
 ### ANM Lecture Notes
-<!-- markdownlint-enable MD001 -->
+
+% <!-- markdownlint-enable -->
 
 ![AI-generated fictional laboratory with computer](title.png)
 

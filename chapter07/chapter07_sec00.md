@@ -52,7 +52,7 @@ your browser. The next time you take the quiz, the questions you got wrong
 come first. Click the image to start the quiz, and click the cross in the
 upper right corner to close it.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <details class="applet-overlay">
 <summary>
 <img src="pics/chap07_sec00_quiz_preview.png"
@@ -68,7 +68,8 @@ upper right corner to close it.
 </iframe>
 </div>
 </details>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 ## What to review
 
@@ -99,7 +100,7 @@ The following applet shows how the secant turns into the tangent for the
 parabola $f(x) = x^2 - 2x + 3$ at the point $x_0 = 2$. Use the slider to
 decrease $\Delta x$ and watch the secant approach the tangent.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <div class="applet-container applet-750">
 <iframe
   src="https://gramschs.github.io/thma_anm_assets/interactive/chapter04/sekante-tangente.html?lang=en"
@@ -108,7 +109,8 @@ decrease $\Delta x$ and watch the secant approach the tangent.
   scrolling="no">
 </iframe>
 </div>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 ### Python
 

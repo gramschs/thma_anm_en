@@ -39,7 +39,7 @@ applet shows the AGV starting off in slow motion. With "To next report", the
 AGV drives on until the next report and stops there. In the fleet manager's
 view, the AGV disappears, and only what the fleet manager receives remains.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <div class="applet-container applet-720">
 <iframe
   src="https://gramschs.github.io/thma_anm_assets/interactive/chapter07/chap07_sec01_ftf_meldungen.html?lang=en"
@@ -49,7 +49,8 @@ view, the AGV disappears, and only what the fleet manager receives remains.
   scrolling="no">
 </iframe>
 </div>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 The times of the reports are stored in the array `t`, the distances traveled
 in the array `s`. We call the time between two reports the **step size**

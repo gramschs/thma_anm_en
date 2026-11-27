@@ -201,7 +201,7 @@ on the dashed circle around joint 2. With "First attempt: rotation matrix
 only" you see for comparison where the rotation matrix alone takes the
 gripper.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <div class="applet-container applet-880">
 <iframe
   src="https://gramschs.github.io/thma_anm_assets/interactive/chapter05/scara-drehung.html?lang=en"
@@ -210,7 +210,8 @@ gripper.
   scrolling="no">
 </iframe>
 </div>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 We treat the part the same way. If we subtract a vector with two entries from
 an array of shape `(4, 2)`, NumPy subtracts it from every row. This way we
@@ -551,7 +552,7 @@ In the tab "Both joints" of the interactive figure, you play both orders and
 change the angles. A circle marks the center of rotation of the matrix that
 is currently acting.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <div class="applet-container applet-880">
 <iframe
   src="https://gramschs.github.io/thma_anm_assets/interactive/chapter05/scara-drehung.html?lang=en&tab=2"
@@ -560,7 +561,8 @@ is currently acting.
   scrolling="no">
 </iframe>
 </div>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 ```{admonition} Mini-exercise (✩)
 :class: tip

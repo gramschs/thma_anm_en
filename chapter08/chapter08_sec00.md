@@ -54,7 +54,7 @@ your browser. The next time you take the quiz, the questions you got wrong
 come first. Click the image to start the quiz, and click the cross in the
 upper right corner to close it.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
 <details class="applet-overlay">
 <summary>
 <img src="pics/chap08_sec00_quiz_preview.png"
@@ -70,7 +70,8 @@ upper right corner to close it.
 </iframe>
 </div>
 </details>
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 ## What to review
 

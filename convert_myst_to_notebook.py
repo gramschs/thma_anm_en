@@ -12,8 +12,10 @@ CODE_CELL_RE = re.compile(r'^(`+)\{code-cell\}')
 DROPDOWN_RE = re.compile(r'^(`{3,})\{dropdown\}')
 FIGURE_RE = re.compile(r'^(`{3,})\{figure\}\s*(.*?)\s*$')
 OPTION_RE = re.compile(r'^:(\w+):\s*(.*)$')
-LINT_DISABLE = '<!-- markdownlint-disable -->'
-LINT_ENABLE = '<!-- markdownlint-enable -->'
+# The markdownlint comments sit in MyST comment lines (%), because mystmd
+# (since 1.14) prints plain HTML comments as visible text.
+LINT_DISABLE = '% <!-- markdownlint-disable -->'
+LINT_ENABLE = '% <!-- markdownlint-enable -->'
 APPLET_SRC_RE = re.compile(r'<iframe\b[^>]*\bsrc="([^"]*/interactive/[^"]*\.html[^"]*)"')
 IFRAME_TITLE_RE = re.compile(r'<iframe\b[^>]*\btitle="([^"]*)"')
 
@@ -148,6 +150,11 @@ def clean_myst_file(input_filename, output_filename):
         if applet_lines is not None:
             output_lines.extend(applet_lines)
             i = next_i
+            continue
+
+        # MyST comment lines (%): not part of the notebook
+        if line.startswith('%'):
+            i += 1
             continue
 
         dropdown_match = DROPDOWN_RE.match(line)

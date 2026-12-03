@@ -86,6 +86,14 @@ project:
       - file: chapter09/chapter09_sec03.md
       - file: chapter09/chapter09_sec04.md
       - file: chapter09/chapter09_sec05.md
+    - title: 10. First-Order ODEs
+      children:
+      - file: chapter10/chapter10_sec00.md
+      - file: chapter10/chapter10_sec01.md
+      - file: chapter10/chapter10_sec02.md
+      - file: chapter10/chapter10_sec03.md
+      - file: chapter10/chapter10_sec04.md
+      - file: chapter10/chapter10_sec05.md
 
 site:
   template: book-theme

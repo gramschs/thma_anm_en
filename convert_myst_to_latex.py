@@ -5,9 +5,11 @@ LaTeX file in the style of the CA documents (latex/exercises_preamble.tex):
 every exercise in an aufgabe box on a new page, with its approximate time on
 the right,
 given code in code boxes, no solutions and no empty "# code cell" cells.
-With --pdf the file is compiled with lualatex (twice) and the PDF is put
-next to the .tex file. Constructs the converter does not know (figures,
-tables, dropdowns other than solutions) are reported and skipped.
+Pipe tables become booktabs tables (alignment from the separator row; wide
+tables get paragraph columns so they fit the page). With --pdf the file is
+compiled with lualatex (twice) and the PDF is put next to the .tex file.
+Constructs the converter does not know (figures, dropdowns other than
+solutions) are reported and skipped.
 
 Usage: python3 convert_myst_to_latex.py [--pdf] chapter07/chapter07_sec03.md \
            notebooks/chapter07/chapter07_sec03.tex
@@ -34,8 +36,13 @@ STARS_RE = re.compile(r'\((✩+)\)')
 TIME_RE = re.compile(r'^(✩+) .*\(approx\. (\d+) min\)')
 INLINE_RE = re.compile(r'(`[^`]+`|\$[^$]+\$|\[[^\]]+\]\([^)]+\))')
 LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+SEPARATOR_CELL_RE = re.compile(r'^:?-{3,}:?$')
 # longer exercises (lines in the master) may be split across pages
 MAX_UNBROKEN_LINES = 60
+# tables up to this many characters per row keep their natural width; in
+# wider ones, columns longer than MAX_NARROW_COLUMN share the rest of the line
+MAX_NATURAL_TABLE_WIDTH = 70
+MAX_NARROW_COLUMN = 20
 
 PRACTICE = r"""\subsection*{How to Practice}
 
@@ -86,16 +93,18 @@ def inline_code(code):
     raise ValueError(f'no delimiter for inline code {code!r}')
 
 
-def inline(text):
+def inline(text, in_table=False):
     out = []
     for part in INLINE_RE.split(text):
         if part.startswith('`') and part.endswith('`') and len(part) > 1:
-            out.append(inline_code(part[1:-1]))
+            # tabularx reads its body as an argument, where \lstinline fails
+            out.append(f'\\texttt{{{escape(part[1:-1])}}}' if in_table
+                       else inline_code(part[1:-1]))
         elif part.startswith('$') and part.endswith('$') and len(part) > 1:
             out.append(part)
         elif LINK_RE.fullmatch(part):
             label, url = LINK_RE.fullmatch(part).groups()
-            out.append(f'\\href{{{url}}}{{{inline(label)}}}')
+            out.append(f'\\href{{{url}}}{{{inline(label, in_table)}}}')
         else:
             out.append(markup(escape(part)))
     return ''.join(out)
@@ -176,6 +185,69 @@ def convert_fence(info, body, ctx):
     return []
 
 
+def split_row(line):
+    """Split a pipe table row into its cells, ignoring | in code and math."""
+    cells, cell, closing = [], '', None
+    row = line.strip()
+    row = row[1:] if row.startswith('|') else row
+    row = row[:-1] if row.endswith('|') and not row.endswith('\\|') else row
+    for char in row:
+        if closing:
+            closing = None if char == closing else closing
+        elif char in '`$':
+            closing = char
+        elif char == '|':
+            cells.append(cell.strip())
+            cell = ''
+            continue
+        cell += char
+    cells.append(cell.strip())
+    return cells
+
+
+def visible_length(cell):
+    """Rough printed width of a cell: without markup, math counted short."""
+    cell = re.sub(r'\$([^$]*)\$', lambda m: re.sub(r'\\\w+|[{}\\^_]', '', m.group(1)), cell)
+    return len(re.sub(r'[`*]', '', cell))
+
+
+def convert_table(rows, ctx):
+    """Convert the lines of a pipe table into a booktabs tabular."""
+    cells = [split_row(row) for row in rows]
+    if len(cells) < 2 or not all(SEPARATOR_CELL_RE.match(c) for c in cells[1]):
+        ctx.warn('skipped a table without a separator row')
+        return []
+    header, separator, body = cells[0], cells[1], cells[2:]
+    n_columns = len(separator)
+    aligns = ['c' if s.startswith(':') and s.endswith(':')
+              else 'r' if s.endswith(':') else 'l' for s in separator]
+    rows_all = [header] + body
+    for row in rows_all:
+        if len(row) != n_columns:
+            ctx.warn('table row with a different number of cells')
+        row += [''] * (n_columns - len(row))
+    widths = [max(visible_length(row[k]) for row in rows_all) for k in range(n_columns)]
+
+    def tex_row(row):
+        return ' & '.join(inline(cell, in_table=True)
+                          for cell in row[:n_columns]) + r' \\'
+
+    lines = [r'\toprule', tex_row(header), r'\midrule',
+             *[tex_row(row) for row in body], r'\bottomrule']
+    if sum(widths) + 3 * (n_columns - 1) <= MAX_NATURAL_TABLE_WIDTH:
+        return [r'\begin{center}', f'\\begin{{tabular}}{{{"".join(aligns)}}}',
+                *lines, r'\end{tabular}', r'\end{center}', '']
+    # long columns become X columns and share what the short ones leave over
+    ragged = {'l': r'\raggedright', 'c': r'\centering', 'r': r'\raggedleft'}
+    long_columns = [w > MAX_NARROW_COLUMN for w in widths]
+    if not any(long_columns):
+        long_columns = [w == max(widths) for w in widths]
+    spec = ''.join(f'>{{{ragged[a]}\\arraybackslash}}X' if is_long else a
+                   for a, is_long in zip(aligns, long_columns))
+    return [r'\begin{center}', f'\\begin{{tabularx}}{{\\linewidth}}{{{spec}}}',
+            *lines, r'\end{tabularx}', r'\end{center}', '']
+
+
 def collect_list(lines, i, marker_re):
     """Return the items of the list starting at lines[i] and the next index."""
     items = []
@@ -248,9 +320,11 @@ def parse_blocks(lines, ctx):
             continue
 
         if stripped.startswith('|'):
-            ctx.warn('skipped a table')
-            while i < len(lines) and lines[i].strip().startswith('|'):
-                i += 1
+            j = i
+            while j < len(lines) and lines[j].strip().startswith('|'):
+                j += 1
+            out += convert_table(lines[i:j], ctx)
+            i = j
             continue
 
         for marker_re, environment in ((BULLET_RE, 'itemize'), (NUMBER_RE, 'enumerate')):
